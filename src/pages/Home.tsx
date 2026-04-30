@@ -58,7 +58,7 @@ function Hero() {
       <div className="absolute inset-0 z-0">
         {/* 📸 REPLACE IMAGE: Hero background — full-screen cinematic studio or wedding scene, suggested ratio 16:9 landscape */}
         <img
-          src="/images/hero-bg.jpg"
+          src="/images/hero-bg.png"
           data-replace="home-hero-banner"
           alt=""
           className="w-full h-full object-cover object-top md:object-center"
