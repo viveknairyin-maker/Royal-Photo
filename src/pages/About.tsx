@@ -119,7 +119,7 @@ export default function About() {
               <div className="relative">
                 {/* 📸 REPLACE IMAGE: About team photo — studio team or behind-the-scenes group shot, suggested ratio 4:3 landscape */}
                 <img
-                  src={imageSrc('2026-02-06 (1).jpg')}
+                  src={imageSrc('about-bg.png')}
                   data-replace="about-team-photo"
                   alt="Royal Studio Team"
                   className="w-full h-auto rounded-lg"
