@@ -16,6 +16,35 @@ import {
 
 gsap.registerPlugin(ScrollTrigger)
 
+const homeGalleryImages = [
+  '2024-03-17.jpg',
+  '2024-03-17 (1).jpg',
+  '2024-03-17 (2).jpg',
+  '2024-03-17 (3).jpg',
+  '2024-03-17 (4).jpg',
+  '2024-03-17 (5).jpg',
+  '2024-03-17 (6).jpg',
+  '2024-03-17 (7).jpg',
+  '2024-03-17 (8).jpg',
+  '2024-03-17 (9).jpg',
+  '2024-03-17 (10).jpg',
+  '2024-03-17 (11).jpg',
+  '2024-03-17 (12).jpg',
+  '2024-03-17 (13).jpg',
+  '2024-03-17 (14).jpg',
+  '2024-05-24.jpg',
+  '2025-09-05.jpg',
+  '2025-09-05 (1).jpg',
+  '2025-09-05 (2).jpg',
+  '2025-09-05 (3).jpg',
+  '2025-09-05 (4).jpg',
+  '2025-09-05 (5).jpg',
+  '2025-09-05 (6).jpg',
+  '2025-09-05 (7).jpg',
+]
+
+const imageSrc = (fileName: string) => `/images/${encodeURIComponent(fileName)}`
+
 /* ─── Hero Section ─── */
 function Hero() {
   const heroRef = useRef<HTMLDivElement>(null)
@@ -58,10 +87,10 @@ function Hero() {
       <div className="absolute inset-0 z-0">
         {/* 📸 REPLACE IMAGE: Hero background — full-screen cinematic studio or wedding scene, suggested ratio 16:9 landscape */}
         <img
-          src="/images/hero-bg.png"
+          src={imageSrc('hero-bg.png')}
           data-replace="home-hero-banner"
           alt=""
-          className="w-full h-full object-cover object-top md:object-center"
+          className="w-full h-auto"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/70 to-[#0f0f0f]/40" />
       </div>
@@ -98,7 +127,7 @@ function MomentsMosaic() {
   const gridRef = useRef<HTMLDivElement>(null)
 
   const images = Array.from({ length: 24 }, (_, i) => ({
-    src: `/images/gallery-${i + 1}.jpg`,
+    src: imageSrc(homeGalleryImages[i]),
     alt: `Portfolio image ${i + 1}`,
   }))
 
@@ -155,7 +184,7 @@ function MomentsMosaic() {
                 src={img.src}
                 data-replace={`home-mosaic-${i + 1}`}
                 alt={img.alt}
-                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
+                className="w-full h-auto transition-transform duration-700 group-hover:scale-110"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-[#d8af72]/0 group-hover:bg-[#d8af72]/20 transition-all duration-500" />

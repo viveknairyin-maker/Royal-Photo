@@ -5,6 +5,8 @@ import { Star, Target, Heart, Lightbulb, Award, Users, TrendingUp } from 'lucide
 
 gsap.registerPlugin(ScrollTrigger)
 
+const imageSrc = (fileName: string) => `/images/${encodeURIComponent(fileName)}`
+
 const values = [
   {
     icon: <Target className="w-8 h-8" />,
@@ -117,7 +119,7 @@ export default function About() {
               <div className="relative">
                 {/* 📸 REPLACE IMAGE: About team photo — studio team or behind-the-scenes group shot, suggested ratio 4:3 landscape */}
                 <img
-                  src="/images/about-team.jpg"
+                  src={imageSrc('2026-02-06 (1).jpg')}
                   data-replace="about-team-photo"
                   alt="Royal Studio Team"
                   className="w-full h-auto rounded-lg"

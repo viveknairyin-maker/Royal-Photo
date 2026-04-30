@@ -20,89 +20,91 @@ import {
 
 gsap.registerPlugin(ScrollTrigger)
 
+const imageSrc = (fileName: string) => `/images/${encodeURIComponent(fileName)}`
+
 const services = [
   {
     icon: <Heart className="w-8 h-8" />,
     title: 'Wedding Photography & Videography',
     desc: 'From the first look to the final farewell, we capture every emotion, ritual, and celebration of your special day. Our team specializes in both traditional and contemporary wedding photography styles.',
-    image: '/images/service-wedding.jpg',
+    image: imageSrc('2024-03-17.jpg'),
     features: ['Full day coverage', 'Multiple photographers', 'Candid & posed shots', 'Same-day edits'],
   },
   {
     icon: <Camera className="w-8 h-8" />,
     title: 'Candid Photography',
     desc: 'Natural, unposed moments that tell the real story of your event. We blend into the background to capture genuine emotions and spontaneous interactions.',
-    image: '/images/service-candid.jpg',
+    image: imageSrc('2024-03-17 (3).jpg'),
     features: ['Unobtrusive coverage', 'Emotion-focused', 'Storytelling approach', 'Quick delivery'],
   },
   {
     icon: <Video className="w-8 h-8" />,
     title: 'Cinematic Videography',
     desc: 'Hollywood-style films that bring your memories to life. Using state-of-the-art equipment, we create cinematic wedding films and event videos.',
-    image: '/images/service-cinema.jpg',
+    image: imageSrc('2024-03-17 (10).jpg'),
     features: ['4K quality', 'Drone footage', 'Professional editing', 'Color grading'],
   },
   {
     icon: <PartyPopper className="w-8 h-8" />,
     title: 'Birthday Photo Shoot',
     desc: 'Fun, vibrant coverage of birthday celebrations for all ages. From smash cakes for little ones to milestone celebrations for adults.',
-    image: '/images/service-birthday.jpg',
+    image: imageSrc('2024-03-17 (13).jpg'),
     features: ['Themed setups', 'Props included', 'Instant prints available', 'Digital gallery'],
   },
   {
     icon: <Baby className="w-8 h-8" />,
     title: 'Baby Shower',
     desc: 'Tender moments of joy as you celebrate the arrival of your little one. We create beautiful memories of this special milestone.',
-    image: '/images/service-baby.jpg',
+    image: imageSrc('2024-03-17 (7).jpg'),
     features: ['Gentle approach', 'Family portraits', 'Detail shots', 'Soft lighting'],
   },
   {
     icon: <Calendar className="w-8 h-8" />,
     title: 'Naming Ceremony',
     desc: 'Sacred traditions and family blessings preserved forever. We document these intimate family moments with respect and artistry.',
-    image: '/images/gallery-8.jpg',
+    image: imageSrc('2024-03-17 (12).jpg'),
     features: ['Traditional coverage', 'Family group shots', 'Ritual documentation', 'Custom album'],
   },
   {
     icon: <GraduationCap className="w-8 h-8" />,
     title: 'School Group Photos',
     desc: 'Organized, efficient group photography for schools and educational institutions. Quick turnaround with professional results.',
-    image: '/images/gallery-14.jpg',
+    image: imageSrc('2025-09-05.jpg'),
     features: ['Organized sessions', 'Class composites', 'Individual portraits', 'Digital delivery'],
   },
   {
     icon: <Video className="w-8 h-8" />,
     title: 'School Function Photos & Videography',
     desc: 'Complete coverage of annual days, sports meets, and cultural events. We capture the energy and excitement of school functions.',
-    image: '/images/gallery-9.jpg',
+    image: imageSrc('2025-09-05 (1).jpg'),
     features: ['Stage coverage', 'Backstage moments', 'Highlight videos', 'Photo booths'],
   },
   {
     icon: <Palette className="w-8 h-8" />,
     title: 'Half Saree Ceremony',
     desc: 'Traditional coming-of-age ceremonies documented with cultural sensitivity and beautiful compositions.',
-    image: '/images/gallery-13.jpg',
+    image: imageSrc('2025-09-05 (2).jpg'),
     features: ['Traditional focus', 'Family coverage', 'Detail shots', 'Cultural sensitivity'],
   },
   {
     icon: <Building2 className="w-8 h-8" />,
     title: 'Company Photo Shoot',
     desc: 'Professional corporate photography for teams, executives, and office environments. Perfect for websites and annual reports.',
-    image: '/images/gallery-18.jpg',
+    image: imageSrc('2025-09-05 (3).jpg'),
     features: ['Headshots', 'Team photos', 'Office interiors', 'LinkedIn ready'],
   },
   {
     icon: <Image className="w-8 h-8" />,
     title: 'Passport Size Photos',
     desc: 'Professional, compliant passport and ID photographs. Quick service with guaranteed acceptance.',
-    image: '/images/service-passport.jpg',
+    image: imageSrc('2026-02-06.jpg'),
     features: ['All sizes available', 'Instant prints', 'Government compliant', 'Digital copies'],
   },
   {
     icon: <Sparkles className="w-8 h-8" />,
     title: 'Portrait / Studio Shoot',
     desc: 'Classic and contemporary portraits in our fully equipped professional studio. Perfect for individuals, couples, and families.',
-    image: '/images/service-portrait.jpg',
+    image: imageSrc('unnamed.jpg'),
     features: ['Professional lighting', 'Multiple backdrops', 'Wardrobe changes', 'Retouching included'],
   },
 ]
@@ -179,10 +181,10 @@ export default function Services() {
         <div className="absolute inset-0 z-0">
           {/* 📸 REPLACE IMAGE: Services hero background — cinematic service showcase, suggested ratio 16:9 landscape */}
           <img
-            src="/images/hero-bg.jpg"
+            src={imageSrc('hero-bg.png')}
             data-replace="services-hero-banner"
             alt=""
-            className="w-full h-full object-cover"
+            className="w-full h-auto"
           />
           <div className="absolute inset-0 bg-[#0f0f0f]/80" />
         </div>
@@ -206,13 +208,13 @@ export default function Services() {
                 className="service-detail-card bg-[#161616] rounded-lg overflow-hidden group hover:-translate-y-2 transition-all duration-300 border border-[#2d2d2d] hover:border-[#d8af72]/30"
               >
                 {/* Image */}
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative overflow-hidden">
                   {/* 📸 REPLACE IMAGE: Service card visual — representative shot for this service, suggested ratio 16:10 landscape */}
                   <img
                     src={service.image}
                     data-replace={`services-card-${i + 1}`}
                     alt={service.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-auto transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#161616] to-transparent" />
                   <div className="absolute bottom-4 left-4 w-12 h-12 rounded-full bg-[#d8af72] flex items-center justify-center text-[#0f0f0f]">

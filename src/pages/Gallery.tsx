@@ -7,31 +7,33 @@ gsap.registerPlugin(ScrollTrigger)
 
 const categories = ['All', 'Wedding', 'Birthday', 'Baby', 'Candid', 'Corporate', 'Portrait']
 
+const imageSrc = (fileName: string) => `/images/${encodeURIComponent(fileName)}`
+
 const galleryImages = [
-  { src: '/images/gallery-1.jpg', category: 'Wedding', ratio: 'landscape' },
-  { src: '/images/gallery-2.jpg', category: 'Wedding', ratio: 'portrait' },
-  { src: '/images/gallery-3.jpg', category: 'Wedding', ratio: 'landscape' },
-  { src: '/images/gallery-4.jpg', category: 'Baby', ratio: 'portrait' },
-  { src: '/images/gallery-5.jpg', category: 'Birthday', ratio: 'landscape' },
-  { src: '/images/gallery-6.jpg', category: 'Corporate', ratio: 'landscape' },
-  { src: '/images/gallery-7.jpg', category: 'Candid', ratio: 'portrait' },
-  { src: '/images/gallery-8.jpg', category: 'Baby', ratio: 'landscape' },
-  { src: '/images/gallery-9.jpg', category: 'Wedding', ratio: 'landscape' },
-  { src: '/images/gallery-10.jpg', category: 'Portrait', ratio: 'portrait' },
-  { src: '/images/gallery-11.jpg', category: 'Wedding', ratio: 'landscape' },
-  { src: '/images/gallery-12.jpg', category: 'Baby', ratio: 'square' },
-  { src: '/images/gallery-13.jpg', category: 'Wedding', ratio: 'portrait' },
-  { src: '/images/gallery-14.jpg', category: 'Birthday', ratio: 'landscape' },
-  { src: '/images/gallery-15.jpg', category: 'Wedding', ratio: 'portrait' },
-  { src: '/images/gallery-16.jpg', category: 'Wedding', ratio: 'landscape' },
-  { src: '/images/gallery-17.jpg', category: 'Wedding', ratio: 'square' },
-  { src: '/images/gallery-18.jpg', category: 'Corporate', ratio: 'landscape' },
-  { src: '/images/gallery-19.jpg', category: 'Wedding', ratio: 'portrait' },
-  { src: '/images/gallery-20.jpg', category: 'Candid', ratio: 'landscape' },
-  { src: '/images/gallery-21.jpg', category: 'Portrait', ratio: 'landscape' },
-  { src: '/images/gallery-22.jpg', category: 'Wedding', ratio: 'portrait' },
-  { src: '/images/gallery-23.jpg', category: 'Wedding', ratio: 'landscape' },
-  { src: '/images/gallery-24.jpg', category: 'Wedding', ratio: 'square' },
+  { src: imageSrc('2024-03-17.jpg'), category: 'Wedding', ratio: 'landscape' },
+  { src: imageSrc('2024-03-17 (1).jpg'), category: 'Wedding', ratio: 'portrait' },
+  { src: imageSrc('2024-03-17 (2).jpg'), category: 'Wedding', ratio: 'landscape' },
+  { src: imageSrc('2024-03-17 (3).jpg'), category: 'Baby', ratio: 'portrait' },
+  { src: imageSrc('2024-03-17 (4).jpg'), category: 'Birthday', ratio: 'landscape' },
+  { src: imageSrc('2024-03-17 (5).jpg'), category: 'Corporate', ratio: 'landscape' },
+  { src: imageSrc('2024-03-17 (6).jpg'), category: 'Candid', ratio: 'portrait' },
+  { src: imageSrc('2024-03-17 (7).jpg'), category: 'Baby', ratio: 'landscape' },
+  { src: imageSrc('2024-03-17 (8).jpg'), category: 'Wedding', ratio: 'landscape' },
+  { src: imageSrc('2024-03-17 (9).jpg'), category: 'Portrait', ratio: 'portrait' },
+  { src: imageSrc('2024-03-17 (10).jpg'), category: 'Wedding', ratio: 'landscape' },
+  { src: imageSrc('2024-03-17 (11).jpg'), category: 'Baby', ratio: 'square' },
+  { src: imageSrc('2024-03-17 (12).jpg'), category: 'Wedding', ratio: 'portrait' },
+  { src: imageSrc('2024-03-17 (13).jpg'), category: 'Birthday', ratio: 'landscape' },
+  { src: imageSrc('2024-03-17 (14).jpg'), category: 'Wedding', ratio: 'portrait' },
+  { src: imageSrc('2024-05-24.jpg'), category: 'Wedding', ratio: 'landscape' },
+  { src: imageSrc('2025-09-05.jpg'), category: 'Wedding', ratio: 'square' },
+  { src: imageSrc('2025-09-05 (1).jpg'), category: 'Corporate', ratio: 'landscape' },
+  { src: imageSrc('2025-09-05 (2).jpg'), category: 'Wedding', ratio: 'portrait' },
+  { src: imageSrc('2025-09-05 (3).jpg'), category: 'Candid', ratio: 'landscape' },
+  { src: imageSrc('2025-09-05 (4).jpg'), category: 'Portrait', ratio: 'landscape' },
+  { src: imageSrc('2025-09-05 (5).jpg'), category: 'Wedding', ratio: 'portrait' },
+  { src: imageSrc('2025-09-05 (6).jpg'), category: 'Wedding', ratio: 'landscape' },
+  { src: imageSrc('2025-09-05 (7).jpg'), category: 'Wedding', ratio: 'square' },
 ]
 
 export default function Gallery() {
@@ -156,11 +158,11 @@ export default function Gallery() {
       {/* Masonry Grid */}
       <section className="py-12 bg-[#0f0f0f] min-h-screen">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div ref={gridRef} className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+          <div ref={gridRef} className="gallery-grid">
             {filteredImages.map((img, i) => (
               <div
                 key={`${img.src}-${activeFilter}`}
-                className="gallery-item break-inside-avoid relative group overflow-hidden rounded-lg cursor-pointer"
+                className="gallery-item relative group overflow-hidden rounded-lg cursor-pointer"
                 onClick={() => openLightbox(i)}
               >
                 {/* 📸 REPLACE IMAGE: Gallery grid image — portfolio sample by category, suggested ratio based on card orientation */}
@@ -168,7 +170,7 @@ export default function Gallery() {
                   src={img.src}
                   data-replace={`gallery-grid-${i + 1}`}
                   alt={img.category}
-                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-auto transition-transform duration-700 group-hover:scale-110"
                   loading="lazy"
                 />
                 {/* Hover Overlay */}
