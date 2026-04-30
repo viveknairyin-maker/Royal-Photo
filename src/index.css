@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 38 45% 65%;
+    --primary-foreground: 0 0% 6%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 38 45% 65%;
+    --accent-foreground: 0 0% 6%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 38 45% 65%;
+    --radius: 0.5rem;
+    --gold: #C9A84C;
+    --gold-hover: #c09555;
+    --dark: #0f0f0f;
+    --charcoal: #1a1a1a;
+    --light-text: #f5f5f5;
+    --light-gold: #f0dfa8;
+  }
+
+  body {
+    @apply bg-[#0f0f0f] text-white antialiased;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer components {
+  .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-sans {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .text-gold {
+    color: var(--gold);
+  }
+
+  .bg-gold {
+    background-color: var(--gold);
+  }
+
+  .border-gold {
+    border-color: var(--gold);
+  }
+
+  .hover-gold:hover {
+    color: var(--gold-hover);
+  }
+
+  .btn-primary {
+    @apply px-8 py-3 bg-[#d8af72] text-[#0f0f0f] font-medium rounded transition-all duration-300;
+  }
+
+  .btn-primary:hover {
+    @apply bg-[#c09555] scale-105;
+  }
+
+  .btn-outline {
+    @apply px-8 py-3 border border-[#d8af72] text-[#d8af72] font-medium rounded transition-all duration-300;
+  }
+
+  .btn-outline:hover {
+    @apply bg-[#d8af72] text-[#0f0f0f];
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 xl:px-12;
+  }
+
+  .gold-line {
+    @apply w-16 h-[2px] bg-[#d8af72] mx-auto;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
