@@ -81,19 +81,11 @@ function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative flex h-[100svh] min-h-[100svh] items-center justify-center overflow-hidden box-border pt-[70px] pb-10 md:min-h-screen md:h-auto md:items-end md:pt-0 md:pb-32"
+      className="hero relative flex w-full min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat bg-scroll box-border pt-[70px] pb-10 md:min-h-screen md:h-auto md:items-end md:pt-0 md:pb-32"
+      style={{ backgroundImage: `url(${imageSrc('hero-bg.png')})` }}
     >
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        {/* 📸 REPLACE IMAGE: Hero background — full-screen cinematic studio or wedding scene, suggested ratio 16:9 landscape */}
-        <img
-          src={imageSrc('hero-bg.png')}
-          data-replace="home-hero-banner"
-          alt=""
-          className="w-full h-auto"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/70 to-[#0f0f0f]/40" />
-      </div>
+      {/* Background overlay */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/70 to-[#0f0f0f]/40" />
 
       {/* Content */}
       <div
